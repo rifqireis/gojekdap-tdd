@@ -17,7 +17,7 @@
 
 - Memakai **GodotSteam (GDExtension)** agar tetap menggunakan export template resmi Godot 4.
 - Target build export:
-  - Windows Desktop (`x86_64`): sertakan `steam_api64.dll` dan binary GDExtension.
-  - Linux (`x86_64`): sertakan `libsteam_api.so` dan `libgodotsteam.so`.
+  - **Windows Desktop (`x86_64`)** sebagai target utama: sertakan `steam_api64.dll` dan binary GDExtension. Pengguna Linux dijalankan lewat Steam Proton sehingga tidak perlu build Linux native terpisah.
+  - **macOS (opsional):** dapat ditambahkan bila tim memutuskan memperluas pasar.
 - Semua panggilan API `Steam` wajib melewati `core/autoload/platform_service.gd`. Saat testing lokal tanpa Steam client aktif, `PlatformService` melakukan fallback aman agar game tidak crash.
 - Achievement, Cloud Save, dan Trading Cards dibahas saat mendekati *vertical slice*.

@@ -7,7 +7,7 @@
 | Topik | Keputusan | Status |
 | :--- | :--- | :--- |
 | **Engine & Bahasa** | Godot 4 (GDScript) | Dikunci ([ADR-001](/adr/001-pemilihan-engine)) |
-| **Platform Rilis** | PC (Steam): Windows & Linux (`x86_64`) | Dikunci |
+| **Platform Rilis** | PC (Steam): Windows (`x86_64`), macOS opsional | Dikunci |
 | **Tool Dialog** | Dialogue Manager + template `ChatBubble` kustom | Dikunci ([ADR-002](/adr/002-tool-dialog)) |
 | **Lokalisasi** | `TranslationServer` (`.csv`) + ekspor Dialogue Manager | Dikunci (daftar bahasa <span class="tdd-badge-tbd">TBD</span>) |
 | **Struktur Proyek** | Hybrid (`core/`, `components/`, `features/`, `assets/`, `data/`, `ui/`) | Dikunci |

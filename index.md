@@ -14,7 +14,7 @@ outline: false
 | **Studio** | Green Pendap Studio |
 | **Engine & Bahasa** | Godot 4 (GDScript), lihat [ADR-001](/adr/001-pemilihan-engine) |
 | **Tool Dialog** | Dialogue Manager + template `ChatBubble` kustom, lihat [ADR-002](/adr/002-tool-dialog) |
-| **Platform Rilis** | PC (Steam): Windows & Linux (`x86_64`) |
+| **Platform Rilis** | PC (Steam): Windows (`x86_64`), macOS opsional |
 | **Tim Programmer** | 4 orang (rata-rata Intel Core i5-1335U) |
 | **Arah Visual Final** | <span class="tdd-badge-tbd">TBD</span> Menunggu finalisasi Creative Director (2D / 2.5D / 3D ringan) |
 | **Spesifikasi Minimum** | <span class="tdd-badge-tbd">TBD</span> Menunggu rapat spesifikasi minimum pemain |
