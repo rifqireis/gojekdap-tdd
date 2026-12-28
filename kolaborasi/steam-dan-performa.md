@@ -1,23 +1,23 @@
-# Kesiapan Steam & Target Performa
+# Steam & Target Performa
 
-<p class="tdd-lead">Spesifikasi minimum pemain masih menunggu rapat tim; fondasi integrasi Steam memakai GodotSteam (GDExtension) yang dibungkus aman agar pengembangan lokal tetap lancar.</p>
+<p class="tdd-lead">Target performa pemain masih menunggu rapat tim. Integrasi Steam disiapkan memakai GodotSteam (GDExtension) dengan fallback aman saat dev.</p>
 
 ## Target Performa (Spesifikasi Minimum Pemain)
 
 | Metrik | Target | Status |
 | :--- | :--- | :--- |
-| **Spesifikasi Minimum CPU / GPU / RAM** | — | <span class="tdd-badge-tbd">TBD</span> Menunggu rapat spesifikasi minimum |
-| **Target Frame Rate (FPS)** | — | <span class="tdd-badge-tbd">TBD</span> Menunggu rapat spesifikasi minimum |
-| **Resolusi Dasar** | — | <span class="tdd-badge-tbd">TBD</span> Menunggu finalisasi arah visual CD |
-| **Batas RAM / Ukuran Build** | — | <span class="tdd-badge-tbd">TBD</span> Menunggu rapat spesifikasi minimum |
+| **Spesifikasi Minimum CPU / GPU / RAM** | - | <span class="tdd-badge-tbd">TBD</span> Menunggu rapat spesifikasi minimum |
+| **Target Frame Rate (FPS)** | - | <span class="tdd-badge-tbd">TBD</span> Menunggu rapat spesifikasi minimum |
+| **Resolusi Dasar** | - | <span class="tdd-badge-tbd">TBD</span> Menunggu finalisasi arah visual CD |
+| **Batas RAM / Ukuran Build** | - | <span class="tdd-badge-tbd">TBD</span> Menunggu rapat spesifikasi minimum |
 
-> Catatan internal: keempat programmer saat ini memakai laptop rata-rata Intel Core i5-1335U (integrated graphics), sehingga pengujian lokal otomatis memberi gambaran awal kinerja pada perangkat non-gaming.
+> Pengujian lokal tim memakai laptop rata-rata Intel Core i5-1335U (integrated graphics), cukup sebagai gambaran awal performa pada perangkat non-gaming.
 
-## Kesiapan Rilis Steam (`GodotSteam`)
+## Integrasi Steam (`GodotSteam`)
 
-- **Implementasi:** GodotSteam (GDExtension) agar tim tetap memakai export template resmi Godot 4 tanpa mengompilasi engine dari source.
-- **Target Build Export:**
-  - Windows Desktop (`x86_64`) — sertakan `steam_api64.dll` dan binary GDExtension.
-  - Linux (`x86_64`) — sertakan `libsteam_api.so` dan `libgodotsteam.so`.
-- **Aturan Wajib:** Seluruh panggilan ke API `Steam` melewati `core/autoload/platform_service.gd`. Saat testing lokal tanpa Steam client aktif (atau tanpa `steam_appid.txt`), `PlatformService` melakukan fallback aman tanpa membuat game crash.
-- **Integrasi lanjutan** (Steam Achievements, Cloud Save, Trading Cards): dibahas saat mendekati *vertical slice* atau halaman toko Steam.
+- Memakai **GodotSteam (GDExtension)** agar tetap menggunakan export template resmi Godot 4.
+- Target build export:
+  - Windows Desktop (`x86_64`): sertakan `steam_api64.dll` dan binary GDExtension.
+  - Linux (`x86_64`): sertakan `libsteam_api.so` dan `libgodotsteam.so`.
+- Semua panggilan API `Steam` wajib melewati `core/autoload/platform_service.gd`. Saat testing lokal tanpa Steam client aktif, `PlatformService` melakukan fallback aman agar game tidak crash.
+- Achievement, Cloud Save, dan Trading Cards dibahas saat mendekati *vertical slice*.

@@ -1,24 +1,24 @@
 # Konvensi Penamaan
 
-<p class="tdd-lead">Mengikuti standar resmi Godot 4 (sama seperti yang sudah dipakai di proyek Mekar) agar seluruh anggota tim mudah mencari dan meninjau file.</p>
+<p class="tdd-lead">Seluruh file, node, script, dan aset mengikuti standar penamaan Godot 4 agar tim mudah mencari dan meninjau perubahan.</p>
 
 ## Kode GDScript & Node
 
-| Elemen | Gaya Penulisan | Contoh |
+| Elemen | Gaya | Contoh |
 | :--- | :--- | :--- |
-| **Folder & nama file** (`.gd`, `.tscn`, `.tres`, `.dialogue`) | `snake_case` | `chat_bubble.tscn`, `story_service.gd`, `char_a.dialogue` |
-| **Nama `class_name` & Node** | `PascalCase` | `ChatBubble`, `MoodDisplayComponent`, `OrderPin` |
+| **Folder & file** (`.gd`, `.tscn`, `.tres`, `.dialogue`) | `snake_case` | `chat_bubble.tscn`, `story_service.gd`, `char_a.dialogue` |
+| **`class_name` & Node** | `PascalCase` | `ChatBubble`, `MoodDisplayComponent`, `OrderPin` |
 | **Variabel & fungsi** | `snake_case` | `bond_level`, `current_stamina`, `set_flag()` |
 | **Variabel / fungsi internal** | `_snake_case` | `_refresh_ui()`, `_active_tween` |
 | **Konstanta & Enum** | `SCREAMING_SNAKE_CASE` | `MAX_STAMINA`, `TIME_PERIOD` |
-| **Signal** | `snake_case` (bentuk lampau) | `bond_changed`, `order_completed`, `dialogue_ended` |
+| **Signal** | `snake_case` (lampau) | `bond_changed`, `order_completed`, `dialogue_ended` |
 | **ID data** (karakter, flag, order) | `snake_case` (`StringName`) | `&"char_a"`, `&"b_knows_mom_job"` |
 
 ## Aset Art & Audio (`res://assets/`)
 
-Gunakan pola `<kategori>_<nama>_<varian>.<ext>` dengan huruf kecil semua tanpa spasi:
+Gunakan pola `<kategori>_<nama>_<varian>.<ext>`, huruf kecil semua, tanpa spasi:
 
-| Jenis Aset | Contoh Nama File |
+| Jenis Aset | Contoh |
 | :--- | :--- |
 | **Ekspresi karakter** | `char_a_mood_neutral.png`, `char_a_mood_sad.png` |
 | **Ikon / UI** | `ui_icon_stamina.png`, `ui_phone_frame.png` |
@@ -26,9 +26,7 @@ Gunakan pola `<kategori>_<nama>_<varian>.<ext>` dengan huruf kecil semua tanpa s
 | **Musik (BGM)** | `bgm_riding_morning.ogg`, `bgm_home_night.ogg` |
 | **Efek Suara (SFX)** | `sfx_chat_pop.wav`, `sfx_order_notif.wav`, `sfx_brake.wav` |
 
-## Urutan Elemen di Dalam File `.gd`
-
-Agar setiap skrip mudah dibaca saat code review:
+## Urutan Isi File `.gd`
 
 ```gdscript
 ## Deskripsi singkat tujuan script.

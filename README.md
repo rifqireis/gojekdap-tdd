@@ -1,24 +1,20 @@
-# Website TDD Gojekdap (VitePress)
+# Website TDD Gojekdap
 
-Sumber dokumentasi teknis resmi **Green Pendap Studio** untuk proyek **Gojekdap** (Godot 4).
+Dokumentasi teknis resmi proyek **Gojekdap** (Green Pendap Studio, Godot 4) yang dibangun dengan VitePress.
+
+- **Website live:** https://rifqireis.github.io/gojekdap-tdd/
 
 ## Perintah Lokal
 
 ```bash
 npm install
-npm run docs:dev      # Server lokal dengan hot reload
-npm run docs:build    # Build statis ke .vitepress/dist/
+npm run docs:dev      # Generate file .md di menu Downloads lalu jalankan server dev
+npm run docs:build    # Generate file .md lalu build statis ke .vitepress/dist/
 npm run docs:preview  # Preview hasil build produksi
 ```
 
-## Deploy ke GitHub Pages (Opsional)
+## Unduhan Markdown
 
-Jika repositori sudah diunggah ke GitHub:
-1. Di `.vitepress/config.mjs`, aktifkan dan sesuaikan `base: '/<nama-repo>/'` (kecuali memakai custom domain).
-2. Di pengaturan GitHub repo, pilih **Settings → Pages → Source: GitHub Actions**.
-3. Tambahkan workflow `.github/workflows/deploy-tdd.yml` yang menjalankan `npm ci` dan `npm run docs:build` di folder `docs/tdd/`, lalu upload `.vitepress/dist`.
-4. Perbarui URL resmi di halaman `cetak-pdf.md` agar cover PDF snapshot mengarah ke website aktif.
-
-## Snapshot PDF
-
-Buka halaman **`/cetak-pdf`** atau **`/tdd-lite`** di browser lalu tekan `Ctrl/Cmd + P` → **Save as PDF**. Semua blok `<details>` akan terbuka otomatis dan navigasi web akan disembunyikan.
+Script `scripts/generate-downloads.mjs` otomatis menghasilkan dua file di `public/downloads/` saat `docs:dev` atau `docs:build` dijalankan:
+- `gojekdap-tdd-lengkap.md`
+- `gojekdap-tdd-ringkas.md`

@@ -5,8 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "docs:dev": "vitepress dev",
-    "docs:build": "vitepress build",
+    "docs:dev": "node scripts/generate-downloads.mjs && vitepress dev",
+    "docs:build": "node scripts/generate-downloads.mjs && vitepress build",
     "docs:preview": "vitepress preview"
   },
   "keywords": [],

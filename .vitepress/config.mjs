@@ -5,11 +5,11 @@ export default withMermaid(
   defineConfig({
     lang: 'id-ID',
     title: 'Gojekdap TDD',
-    description: 'Technical Design Document proyek Gojekdap — Green Pendap Studio (Godot 4).',
+    description: 'Technical Design Document proyek Gojekdap (Green Pendap Studio, Godot 4).',
+    base: '/gojekdap-tdd/',
     cleanUrls: true,
     lastUpdated: true,
-
-    base: '/gojekdap-tdd/',
+    ignoreDeadLinks: [/\/downloads\/.*\.md$/],
 
     head: [
       ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
@@ -57,8 +57,13 @@ export default withMermaid(
       },
 
       nav: [
-        { text: 'TDD Lite', link: '/tdd-lite' },
-        { text: 'Cetak PDF', link: '/cetak-pdf' }
+        {
+          text: 'Downloads',
+          items: [
+            { text: 'Lengkap (.md)', link: '/downloads/gojekdap-tdd-lengkap.md', target: '_blank' },
+            { text: 'Ringkas (.md)', link: '/downloads/gojekdap-tdd-ringkas.md', target: '_blank' }
+          ]
+        }
       ],
 
       sidebar: [
@@ -66,7 +71,7 @@ export default withMermaid(
           text: 'Pengantar',
           items: [
             { text: 'Ringkasan', link: '/' },
-            { text: 'TDD Lite', link: '/tdd-lite' }
+            { text: 'TDD Ringkas', link: '/tdd-ringkas' }
           ]
         },
         {

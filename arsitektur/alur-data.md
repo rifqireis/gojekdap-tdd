@@ -1,15 +1,15 @@
 # Alur Data (`Repository`, `Service`, `EventBus`, `Scene`)
 
-<p class="tdd-lead">Gojekdap mengadaptasi pola Service dan Repository dari pengalaman tim di Roblox Studio ke pola idiomatik Godot 4: data dan logika bisnis tidak boleh bercampur dengan tampilan UI.</p>
+<p class="tdd-lead">Data dan logika game dipisah dari tampilan UI. Setiap lapisan punya satu tugas jelas supaya fitur mudah diubah dan diuji.</p>
 
-## Empat Lapisan Komunikasi
+## Empat Lapisan Utama
 
-| Lapisan | Peran di Gojekdap | Padanan Roblox | Lokasi Folder |
-| :--- | :--- | :--- | :--- |
-| **`Repository`** | Membaca dan menulis data statis (`.tres`) serta save file (`user://`). | DataStore / Module data | `core/repositories/` & `data/` |
-| **`Service`** (Autoload) | Menyimpan state aktif dan menjalankan aturan bisnis tanpa referensi node UI. | Server/Client Service | `core/autoload/` |
-| **`EventBus`** (Autoload) | Menyiarkan signal global agar antar fitur tidak saling bergantung langsung. | Remote/Bindable Event | `core/autoload/event_bus.gd` |
-| **`Scene` / `Controller`** | Menampilkan visual, memainkan animasi, dan meneruskan input pemain ke `Service`. | UI / LocalScript Controller | `features/` & `ui/` |
+| Lapisan | Tugas | Lokasi |
+| :--- | :--- | :--- |
+| **`Repository`** | Membaca dan menulis data statis (`.tres`) serta file save (`user://`). | `core/repositories/` & `data/` |
+| **`Service`** (Autoload) | Menyimpan state aktif dan menjalankan aturan game tanpa menyentuh node UI. | `core/autoload/` |
+| **`EventBus`** (Autoload) | Menyiarkan signal global agar antar fitur tidak saling terikat langsung. | `core/autoload/event_bus.gd` |
+| **`Scene` / `Controller`** | Menampilkan visual, memainkan animasi, dan meneruskan input pemain ke `Service`. | `features/` & `ui/` |
 
 ## Diagram Alur Data
 
@@ -23,26 +23,26 @@ flowchart LR
 
 ### Aturan Scene Tree: Call Down, Signal Up
 
-- **Parent → Child (Call Down):** Parent boleh memanggil fungsi publik child secara langsung (`$ChatBubble.show_line(...)`).
-- **Child → Parent (Signal Up):** Child dan `components/` dilarang memakai `get_parent()`. Wajib memakai `signal` agar tetap bisa dipasang di scene mana saja.
-- **Antar fitur berbeda:** Gunakan `EventBus`, bukan referensi node silang antar folder `features/`.
+- **Parent ke Child:** parent boleh memanggil fungsi publik child langsung (`$ChatBubble.show_line(...)`).
+- **Child ke Parent:** child dan `components/` tidak boleh memakai `get_parent()`. Gunakan `signal` agar tetap bisa dipasang di scene mana pun.
+- **Antar fitur berbeda:** gunakan `EventBus`, jangan simpan referensi node silang antar folder `features/`.
 
-## Daftar `Service` (Autoload) Inti
+## Daftar `Service` (Autoload)
 
 | Autoload | Tanggung Jawab | Contoh Fungsi / State |
 | :--- | :--- | :--- |
 | `EventBus` | Pusat sinyal global lintas sistem | `bond_changed`, `order_accepted`, `expression_changed`, `time_advanced` |
 | `StoryService` | Progres cerita, `bond`, `story_flag`, `social_exp`, `route_completed_count` | `get_flag()`, `set_flag()`, `add_bond()` |
-| `TimeService` | Jam, hari, periode (`PAGI`, `SIANG`, `SORE`, `MALAM`), dan jadwal side character | `advance_minutes()`, `get_period()` |
-| `OrderService` | Generator dan filter pesanan ojol aktif sesuai jam atau flag | `get_available_orders()`, `accept_order()`, `complete_order()` |
+| `TimeService` | Jam, hari, periode (`PAGI`, `SIANG`, `SORE`, `MALAM`), jadwal side character | `advance_minutes()`, `get_period()` |
+| `OrderService` | Generator dan filter pesanan ojol sesuai jam atau flag | `get_available_orders()`, `accept_order()`, `complete_order()` |
 | `EconomyService` | Uang, utang keluarga, tip, stamina saat ini dan maksimum | `spend_stamina()`, `add_money()`, `pay_debt()` |
-| `NewsService` | Memilih berita pagi/malam berdasarkan story flag yang aktif | `refresh_daily_news()`, `get_unread_news()` |
-| `SaveService` | Orkestrasi simpan/muat slot save melalui `SaveRepository` | `save_game(slot)`, `load_game(slot)` |
-| `AudioService` | BGM, SFX, dan transisi suara | `play_sfx()`, `crossfade_bgm()` |
-| `PlatformService` | Pembungkus Steamworks (`GodotSteam`) agar game tetap jalan tanpa Steam saat dev | `unlock_achievement()`, `is_steam_ready()` |
+| `NewsService` | Memilih berita pagi/malam berdasarkan story flag aktif | `refresh_daily_news()`, `get_unread_news()` |
+| `SaveService` | Simpan dan muat slot save lewat `SaveRepository` | `save_game(slot)`, `load_game(slot)` |
+| `AudioService` | BGM, SFX, dan transisi audio | `play_sfx()`, `crossfade_bgm()` |
+| `PlatformService` | Pembungkus `GodotSteam` agar game tetap jalan tanpa Steam saat dev | `unlock_achievement()`, `is_steam_ready()` |
 
 <details>
-<summary>Contoh implementasi GDScript: EventBus &amp; StoryService</summary>
+<summary>Contoh GDScript: EventBus &amp; StoryService</summary>
 
 ```gdscript
 # res://core/autoload/event_bus.gd
@@ -79,6 +79,6 @@ func add_bond(character_id: StringName, delta: int) -> void:
 	EventBus.bond_changed.emit(character_id, updated, delta)
 ```
 
-> Daftarkan semua nama flag penting di satu file konstanta (`StoryFlags`) untuk mencegah bug akibat salah ketik string di naskah maupun kode.
+> Daftarkan semua nama flag penting di satu konstanta (`StoryFlags`) agar salah ketik string cepat ketahuan.
 
 </details>

@@ -1,4 +1,4 @@
-/* Green Pendap Studio — Read-mode palette & calm typography */
+/* Green Pendap Studio: palet baca & tipografi */
 :root {
   --vp-c-bg: #F5F4EC;
   --vp-c-bg-alt: #ECEBE0;
@@ -58,6 +58,12 @@
   --gp-butter-bg: rgba(247, 227, 109, 0.10);
   --gp-butter-border: rgba(247, 227, 109, 0.28);
   --gp-butter-ink: #F2D77E;
+}
+
+/* Sembunyikan tombol ganti tema manual (mengikuti tema browser) */
+.VPNavBarAppearance,
+.VPNavScreenAppearance {
+  display: none !important;
 }
 
 /* Browser surfaces themed from palette */
@@ -178,33 +184,7 @@
   max-width: none;
 }
 
-/* One restrained Green Pendap signature frame on the cover illustration only */
-.tdd-cover {
-  margin: 0 0 2rem;
-  border: 1.5px solid var(--vp-c-brand-1);
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 4px 4px 0 var(--vp-c-brand-1);
-  background: #F5F4EC;
-}
-
-.tdd-cover p {
-  margin: 0;
-  max-width: none;
-}
-
-.tdd-cover img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.dark .tdd-cover {
-  border-color: var(--vp-c-border);
-  box-shadow: 4px 4px 0 rgba(120, 179, 131, 0.25);
-}
-
-/* Quiet editorial blockquote (square rule, no rounded box bar) */
+/* Quiet editorial blockquote */
 .vp-doc blockquote {
   border-left: 2.5px solid var(--gp-brown);
   border-radius: 0;
@@ -310,75 +290,4 @@
 .VPFooter {
   border-top: 1px solid var(--vp-c-divider);
   background-color: var(--vp-c-bg);
-}
-
-/* Cover khusus untuk mode Snapshot PDF */
-.pdf-cover-only {
-  display: none;
-}
-
-/* Clean print / PDF export */
-@media print {
-  :root,
-  .dark {
-    --vp-c-bg: #FFFFFF;
-    --vp-c-bg-soft: #F5F4EC;
-    --vp-c-text-1: #222E24;
-    --vp-c-text-2: #4D5E50;
-    --vp-c-brand-1: #2A4D33;
-    --vp-c-divider: #D8DDD2;
-  }
-
-  .VPNav,
-  .VPSidebar,
-  .VPLocalNav,
-  .VPDocAside,
-  .VPFooter,
-  .prev-next,
-  .edit-info,
-  .no-print {
-    display: none !important;
-  }
-
-  .VPContent,
-  .VPDoc,
-  .content-container {
-    margin: 0 !important;
-    padding: 0 !important;
-    max-width: 100% !important;
-  }
-
-  .tdd-cover {
-    box-shadow: none;
-    border-color: #2A4D33;
-  }
-
-  .pdf-cover-only {
-    display: block;
-    page-break-after: always;
-    padding: 3rem 1.75rem;
-    border: 1.5px solid #2A4D33;
-    border-radius: 8px;
-    background: #F5F4EC;
-  }
-
-  .vp-doc h1,
-  .vp-doc h2,
-  .vp-doc h3 {
-    break-after: avoid;
-    page-break-after: avoid;
-  }
-
-  .vp-doc table,
-  .vp-doc pre,
-  .vp-doc blockquote,
-  .vp-doc details,
-  .mermaid {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .vp-doc a::after {
-    content: "";
-  }
 }

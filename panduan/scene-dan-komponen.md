@@ -1,26 +1,24 @@
 # Panduan: Scene & Komponen
 
-<p class="tdd-lead">Setiap scene di Godot harus bisa dijalankan dan diuji sendirian sebelum dipasang ke scene utama. Kebiasaan ini mencegah efek domino dan mengurangi konflik Git.</p>
+<p class="tdd-lead">Setiap scene sebaiknya bisa dijalankan sendirian sebelum dipasang ke scene utama agar error cepat ketahuan dan konflik Git berkurang.</p>
 
-## Checklist Membuat Scene Fitur Baru
+## Checklist Scene Fitur Baru
 
-1. **Tentukan folder yang tepat** di `res://features/<nama_fitur>/` (co-location: `.tscn` dan `.gd` berdampingan).
-2. **Satu root node, satu tanggung jawab.** Beri nama root node `PascalCase` yang jelas (mis. `OrderPin`, `PhoneShell`, `ChatBubble`).
-3. **Ekspos konfigurasi lewat `@export`.** Hindari *magic number* di dalam skrip agar mudah diatur dari Inspector.
-4. **Dilarang memakai `get_parent()`.** Komunikasi ke parent wajib menggunakan `signal`.
-5. **Uji mandiri (`F6`).** Pastikan scene tidak langsung crash saat dijalankan terpisah dari `main.tscn`.
+1. Simpan `.tscn` dan `.gd` bersebelahan di `res://features/<nama_fitur>/`.
+2. Satu root node satu tanggung jawab, beri nama `PascalCase` yang jelas (mis. `OrderPin`, `PhoneShell`, `ChatBubble`).
+3. Atur nilai yang sering diubah lewat `@export` supaya mudah disetel dari Inspector.
+4. Hindari `get_parent()`. Gunakan `signal` untuk komunikasi ke parent.
+5. Tes mandiri (`F6`) sebelum commit.
 
-## Checklist Membuat Komponen Reusable (`components/`)
+## Checklist Komponen Reusable (`components/`)
 
-Sebelum memindahkan sebuah script atau scene ke `res://components/`:
-
-- [ ] Sudah lolos **Rule of Two** (dibutuhkan oleh dua fitur berbeda atau lebih).
-- [ ] Bebas dependensi ke `features/` — hanya bergantung pada `core/` atau node bawaan Godot.
-- [ ] Menggunakan `class_name` dan type hint lengkap (mis. `@export var character_id: StringName`).
-- [ ] Memiliki komentar dokumentasi `##` singkat di atas script agar muncul di tooltip Inspector.
+- [ ] Sudah dibutuhkan minimal oleh dua fitur berbeda (Rule of Two).
+- [ ] Tidak mengimpor apa pun dari `features/`.
+- [ ] Memakai `class_name` dan type hint lengkap.
+- [ ] Ada komentar `##` singkat di baris atas script.
 
 <details>
-<summary>Template script komponen standar (GDScript)</summary>
+<summary>Template script komponen (GDScript)</summary>
 
 ```gdscript
 ## Menampilkan ekspresi karakter berdasarkan mood_tag yang diterima.

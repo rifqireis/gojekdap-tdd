@@ -2,19 +2,19 @@
 
 <div class="tdd-lead">
 
-Dikunci menggunakan Dialogue Manager (Nathan Hoad) dan template `ChatBubble` kustom buatan tim ([ADR-002](/adr/002-tool-dialog)). Naskah disimpan sebagai file teks murni agar Game Writer dapat bekerja mandiri.
+Menggunakan Dialogue Manager (Nathan Hoad) dan template `ChatBubble` kustom ([ADR-002](/adr/002-tool-dialog)). Naskah ditulis dalam file teks murni agar tim cerita dapat bekerja terpisah dari kode.
 
 </div>
 
-## Pemisahan Wilayah Kerja
+## Pembagian Kerja
 
-| Peran | Wilayah Kerja | Yang Tidak Disentuh |
+| Peran | Fokus Kerja | Tidak Perlu Disentuh |
 | :--- | :--- | :--- |
-| **Game Writer (Kevin)** | Menulis naskah, cabang cerita, syarat `bond`, dan tag `# mood:` di `res://data/dialogues/*.dialogue`. | Scene `.tscn`, GDScript, UI. |
-| **Art Director (Haekal)** | Ekspresi penumpang (untuk spion) dan styling visual chat bubble di `res://assets/art/`. | Logika percabangan dan penyimpanan flag. |
-| **Programmer** | `DialogueController`, template reusable `ChatBubble`, dan koneksi ke `StoryService` serta `EventBus`. | Mengetik ulang seluruh dialog di dalam kode. |
+| **Game Writer (Kevin)** | Naskah, cabang cerita, syarat `bond`, tag `# mood:` di `res://data/dialogues/*.dialogue`. | Scene `.tscn`, GDScript, UI. |
+| **Art Director (Haekal)** | Ekspresi penumpang (spion) dan visual chat bubble di `res://assets/art/`. | Logika percabangan dan flag. |
+| **Programmer** | `DialogueController`, template `ChatBubble`, koneksi ke `StoryService` dan `EventBus`. | Mengetik ulang seluruh dialog di kode. |
 
-## Gambaran Alur Sistem
+## Alur Sistem
 
 ```mermaid
 flowchart LR
@@ -27,22 +27,22 @@ flowchart LR
     F --> H["OrderService<br/>(jadwal penumpang khusus)"]
 ```
 
-**Contoh kasus Gojekdap:** Jika pemain memberi tahu Karakter B bahwa MC hendak menjemput ibu Karakter A di tempat karaoke, naskah memanggil `StoryService.set_flag(&"b_knows_mom_job", true)`. Keesokan harinya `OrderService` dan `NewsService` membaca flag tersebut sehingga dialog A berubah menjadi *silent treatment* dan cabang cerita mengikuti skor `bond_a`.
+**Contoh kasus:** jika pemain memberi tahu Karakter B bahwa MC hendak menjemput ibu Karakter A di tempat karaoke, naskah memanggil `StoryService.set_flag(&"b_knows_mom_job", true)`. Keesokan harinya `OrderService` dan `NewsService` membaca flag itu sehingga dialog A berubah menjadi *silent treatment* dan cabang cerita mengikuti skor `bond_a`.
 
-## Kontrak ID & Tag Wajib
+## Kontrak ID & Tag
 
 | Elemen | Format / Contoh | Keterangan |
 | :--- | :--- | :--- |
-| `character_id` | `char_a`, `char_b`, `mom_a`, `father` | ID unik permanen; jangan diubah setelah dipakai di naskah. |
-| `mood` tag | `# mood: neutral` / `# mood: smirk` | Mengikuti [Standar Nama Mood](/panduan/animator#standar-nama-animasi-mood-tag). |
-| `story_flag` | `b_knows_mom_job` | Gunakan `snake_case` dan daftarkan di konstanta `StoryFlags`. |
-| NPC biasa | `data/dialogues/npc_regular/` | Dialog ringan penambah `social_exp`. |
-| Side character | `data/dialogues/side_characters/` | Satu file per karakter atau bab cerita. |
+| `character_id` | `char_a`, `char_b`, `mom_a`, `father` | ID unik tetap; jangan diganti setelah dipakai di naskah. |
+| `mood` tag | `# mood: neutral` / `# mood: smirk` | Mengikuti [Standar Nama Mood](/panduan/animator#nama-animasi-mood-tag). |
+| `story_flag` | `b_knows_mom_job` | `snake_case`, wajib terdaftar di konstanta `StoryFlags`. |
+| NPC biasa | `data/dialogues/npc_regular/` | Dialog singkat penambah `social_exp`. |
+| Side character | `data/dialogues/side_characters/` | Satu file per karakter atau bab. |
 
-## Template Penulisan Naskah (`.dialogue`)
+## Template Naskah (`.dialogue`)
 
 <details>
-<summary>Contoh naskah .dialogue untuk Game Writer</summary>
+<summary>Contoh naskah .dialogue</summary>
 
 ```text
 ~ char_b_dropoff
@@ -62,13 +62,13 @@ B: Sip deh bang, makasih udah nganterin.
 => END
 ```
 
-> Gunakan satu file `.dialogue` per karakter atau rute agar mudah direview di Git dan tidak saling bertumpuk saat mengedit.
+> Pisahkan satu file `.dialogue` per karakter atau rute agar perubahan mudah ditinjau di Git.
 
 </details>
 
-## Checklist Template `ChatBubble` Reusable
+## Checklist Template `ChatBubble`
 
-- Mendukung minimal dua arah tampilan: penumpang (kiri) dan MC (kanan).
-- Tinggi dan lebar bubble menyesuaikan panjang teks otomatis (*auto-wrap*, tanpa teks keluar kotak).
-- Tombol pilihan jawaban muncul di area terpisah yang tidak menutupi spion atau pandangan jalan utama.
-- Saat pilihan dialog aktif, `DialogueController` mengirim sinyal untuk memperlambat atau menjeda tuntutan kontrol berkendara.
+- Dua arah tampilan: penumpang (kiri) dan MC (kanan).
+- Ukuran bubble menyesuaikan panjang teks otomatis (*auto-wrap*).
+- Tombol pilihan jawaban tidak menutupi spion maupun jalan utama.
+- Saat pilihan aktif, kontrol berkendara diperlambat sementara.
