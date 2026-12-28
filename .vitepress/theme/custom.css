@@ -1,0 +1,384 @@
+/* Green Pendap Studio — Read-mode palette & calm typography */
+:root {
+  --vp-c-bg: #F5F4EC;
+  --vp-c-bg-alt: #ECEBE0;
+  --vp-c-bg-soft: #EFEEE4;
+  --vp-c-bg-elv: #FAF9F3;
+
+  --vp-c-brand-1: #2A4D33;
+  --vp-c-brand-2: #1F3B26;
+  --vp-c-brand-3: #3C6B47;
+  --vp-c-brand-soft: rgba(42, 77, 51, 0.10);
+
+  --vp-c-text-1: #222E24;
+  --vp-c-text-2: #4D5E50;
+  --vp-c-text-3: #68776B;
+
+  --vp-c-divider: #D8DDD2;
+  --vp-c-border: #C7D0BF;
+  --vp-c-gutter: #DDDCD0;
+
+  --vp-code-block-bg: #EFEEE4;
+  --vp-code-bg: rgba(42, 77, 51, 0.08);
+  --vp-code-color: #2A4D33;
+
+  --gp-brown: #8B5A2B;
+  --gp-butter-bg: #FBF2CC;
+  --gp-butter-border: #D9BE5B;
+  --gp-butter-ink: #6B4A14;
+
+  --vp-font-family-base: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --vp-c-bg: #151B16;
+  --vp-c-bg-alt: #111612;
+  --vp-c-bg-soft: #1C241E;
+  --vp-c-bg-elv: #1F2921;
+
+  --vp-c-brand-1: #78B383;
+  --vp-c-brand-2: #8EC498;
+  --vp-c-brand-3: #5D9868;
+  --vp-c-brand-soft: rgba(120, 179, 131, 0.14);
+
+  --vp-c-text-1: #E7ECE6;
+  --vp-c-text-2: #B2BFB4;
+  --vp-c-text-3: #88988B;
+
+  --vp-c-divider: #273229;
+  --vp-c-border: #314034;
+  --vp-c-gutter: #202A22;
+
+  --vp-code-block-bg: #1A221C;
+  --vp-code-bg: rgba(120, 179, 131, 0.13);
+  --vp-code-color: #9DD1A7;
+
+  --gp-brown: #CFA06D;
+  --gp-butter-bg: rgba(247, 227, 109, 0.10);
+  --gp-butter-border: rgba(247, 227, 109, 0.28);
+  --gp-butter-ink: #F2D77E;
+}
+
+/* Browser surfaces themed from palette */
+::selection {
+  background: var(--gp-butter-bg);
+  color: var(--vp-c-text-1);
+}
+
+.dark ::selection {
+  background: rgba(120, 179, 131, 0.28);
+  color: #FFFFFF;
+}
+
+:root {
+  caret-color: var(--vp-c-brand-1);
+}
+
+:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+/* Calm top bar & sidebar framing */
+.VPNavBar {
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.VPNavBar.has-sidebar .content-body {
+  background-color: var(--vp-c-bg);
+}
+
+.VPSidebar {
+  border-right: 1px solid var(--vp-c-divider);
+}
+
+.VPSidebarItem.level-0 > .item > .text {
+  color: var(--vp-c-text-1);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.VPSidebarItem.is-active > .item > .link > .text {
+  font-weight: 600;
+}
+
+/* Reading typography & whitespace */
+.vp-doc {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--vp-c-text-1);
+}
+
+.dark .vp-doc {
+  line-height: 1.78;
+  letter-spacing: 0.004em;
+}
+
+.vp-doc p,
+.vp-doc ul,
+.vp-doc ol {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+.vp-doc p {
+  margin: 0.9rem 0;
+}
+
+.vp-doc a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.vp-doc h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--vp-c-brand-1);
+  text-wrap: balance;
+  margin-bottom: 0.5rem;
+}
+
+.vp-doc h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  margin-top: 2.75rem;
+  margin-bottom: 0.9rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--vp-c-divider);
+  text-wrap: balance;
+}
+
+.vp-doc h3 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  color: var(--gp-brown);
+}
+
+/* Lead paragraph directly below H1 */
+.vp-doc .tdd-lead {
+  max-width: 64ch;
+  font-size: 1.06rem;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+  margin: 0.65rem 0 2rem;
+}
+
+.vp-doc .tdd-lead p {
+  margin: 0;
+  max-width: none;
+}
+
+/* One restrained Green Pendap signature frame on the cover illustration only */
+.tdd-cover {
+  margin: 0 0 2rem;
+  border: 1.5px solid var(--vp-c-brand-1);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 4px 4px 0 var(--vp-c-brand-1);
+  background: #F5F4EC;
+}
+
+.tdd-cover p {
+  margin: 0;
+  max-width: none;
+}
+
+.tdd-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dark .tdd-cover {
+  border-color: var(--vp-c-border);
+  box-shadow: 4px 4px 0 rgba(120, 179, 131, 0.25);
+}
+
+/* Quiet editorial blockquote (square rule, no rounded box bar) */
+.vp-doc blockquote {
+  border-left: 2.5px solid var(--gp-brown);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.15rem 0 0.15rem 1rem;
+  color: var(--vp-c-text-2);
+  margin: 1.25rem 0;
+}
+
+/* Clean full-width tables with hairline horizontal dividers */
+.vp-doc table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0 1.5rem;
+  font-variant-numeric: tabular-nums;
+  border: none;
+}
+
+.vp-doc tr {
+  background: transparent !important;
+  border-top: none;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc thead tr {
+  background: var(--vp-c-bg-soft) !important;
+  border-top: 1px solid var(--vp-c-divider);
+  border-bottom: 1px solid var(--vp-c-border);
+}
+
+.vp-doc th,
+.vp-doc td {
+  border: none;
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.vp-doc th {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+/* Quiet collapsible blocks */
+.vp-doc details {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  padding: 0.7rem 1rem;
+  margin: 1.25rem 0;
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-doc details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--vp-c-brand-1);
+  transition: color 180ms ease;
+}
+
+.vp-doc details > summary:hover {
+  color: var(--vp-c-brand-3);
+}
+
+/* Code blocks restrained */
+.vp-doc div[class*='language-'] {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  margin: 1.25rem 0;
+}
+
+/* Mermaid spacing */
+.vp-doc .mermaid {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  letter-spacing: 0;
+}
+
+.vp-doc .mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Subtle warm butter TBD badge */
+.tdd-badge-tbd {
+  display: inline-block;
+  padding: 0.08rem 0.45rem;
+  border-radius: 4px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  background: var(--gp-butter-bg);
+  border: 1px solid var(--gp-butter-border);
+  color: var(--gp-butter-ink);
+  vertical-align: middle;
+}
+
+/* Footer kept minimal */
+.VPFooter {
+  border-top: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg);
+}
+
+/* Cover khusus untuk mode Snapshot PDF */
+.pdf-cover-only {
+  display: none;
+}
+
+/* Clean print / PDF export */
+@media print {
+  :root,
+  .dark {
+    --vp-c-bg: #FFFFFF;
+    --vp-c-bg-soft: #F5F4EC;
+    --vp-c-text-1: #222E24;
+    --vp-c-text-2: #4D5E50;
+    --vp-c-brand-1: #2A4D33;
+    --vp-c-divider: #D8DDD2;
+  }
+
+  .VPNav,
+  .VPSidebar,
+  .VPLocalNav,
+  .VPDocAside,
+  .VPFooter,
+  .prev-next,
+  .edit-info,
+  .no-print {
+    display: none !important;
+  }
+
+  .VPContent,
+  .VPDoc,
+  .content-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .tdd-cover {
+    box-shadow: none;
+    border-color: #2A4D33;
+  }
+
+  .pdf-cover-only {
+    display: block;
+    page-break-after: always;
+    padding: 3rem 1.75rem;
+    border: 1.5px solid #2A4D33;
+    border-radius: 8px;
+    background: #F5F4EC;
+  }
+
+  .vp-doc h1,
+  .vp-doc h2,
+  .vp-doc h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .vp-doc table,
+  .vp-doc pre,
+  .vp-doc blockquote,
+  .vp-doc details,
+  .mermaid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .vp-doc a::after {
+    content: "";
+  }
+}
