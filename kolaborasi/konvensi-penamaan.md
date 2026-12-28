@@ -29,7 +29,6 @@ Gunakan pola `<kategori>_<nama>_<varian>.<ext>`, huruf kecil semua, tanpa spasi:
 ## Urutan Isi File `.gd`
 
 ```gdscript
-## Deskripsi singkat tujuan script.
 class_name ContohScript
 extends Node
 
@@ -54,3 +53,7 @@ func lakukan_aksi() -> void:
 func _helper_internal() -> void:
 	pass
 ```
+
+## Komentar
+
+Nama file, lokasi folder, dan penamaan kode menjadi petunjuk utama fungsi script. Tambahkan komentar singkat hanya ketika benar-benar membantu: menandai bagian yang perlu perhatian khusus, dependensi yang tidak langsung terlihat, atau alur yang sulit dilacak jika dibaca mentah.

@@ -15,13 +15,12 @@
 - [ ] Sudah dibutuhkan minimal oleh dua fitur berbeda (Rule of Two).
 - [ ] Tidak mengimpor apa pun dari `features/`.
 - [ ] Memakai `class_name` dan type hint lengkap.
-- [ ] Ada komentar `##` singkat di baris atas script.
+- [ ] Komentar singkat hanya ditulis pada bagian yang butuh perhatian khusus, dependensi penting, atau logika yang sulit diikuti dari kode mentah.
 
 <details>
 <summary>Template script komponen (GDScript)</summary>
 
 ```gdscript
-## Menampilkan ekspresi karakter berdasarkan mood_tag yang diterima.
 class_name MoodDisplayComponent
 extends Node
 
