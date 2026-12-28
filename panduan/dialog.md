@@ -72,3 +72,4 @@ B: Sip deh bang, makasih udah nganterin.
 - Ukuran bubble menyesuaikan panjang teks otomatis (*auto-wrap*).
 - Tombol pilihan jawaban tidak menutupi spion maupun jalan utama.
 - Saat pilihan aktif, kontrol berkendara diperlambat sementara.
+- Untuk dukungan multi-bahasa (ID statis `[ID:...]` dan ekspor CSV/PO), ikuti [Panduan Lokalisasi](/panduan/lokalisasi).

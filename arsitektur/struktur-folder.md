@@ -19,6 +19,7 @@ res://
 │   └── fonts/
 ├── data/                       # Zona Writer & Designer (teks & Custom Resource .tres)
 │   ├── dialogues/              # File .dialogue (npc_regular/, side_characters/)
+│   ├── localization/           # File bahasa (.csv / .po) & glossary.md
 │   ├── characters/             # CharacterProfile (.tres)
 │   ├── orders/                 # OrderData (.tres)
 │   └── news/                   # NewsEntryData (.tres)

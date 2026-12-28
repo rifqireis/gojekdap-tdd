@@ -13,6 +13,7 @@ const FULL_ORDER = [
   'panduan/scene-dan-komponen.md',
   'panduan/animator.md',
   'panduan/dialog.md',
+  'panduan/lokalisasi.md',
   'kolaborasi/konvensi-penamaan.md',
   'kolaborasi/git-dan-asset.md',
   'kolaborasi/steam-dan-performa.md',

@@ -87,7 +87,8 @@ export default withMermaid(
           items: [
             { text: 'Scene & Komponen', link: '/panduan/scene-dan-komponen' },
             { text: 'Animator & State', link: '/panduan/animator' },
-            { text: 'Dialog & ChatBubble', link: '/panduan/dialog' }
+            { text: 'Dialog & ChatBubble', link: '/panduan/dialog' },
+            { text: 'Lokalisasi (Multi-Bahasa)', link: '/panduan/lokalisasi' }
           ]
         },
         {

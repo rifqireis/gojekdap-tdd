@@ -9,6 +9,7 @@
 | **Engine & Bahasa** | Godot 4 (GDScript) | Dikunci ([ADR-001](/adr/001-pemilihan-engine)) |
 | **Platform Rilis** | PC (Steam): Windows & Linux (`x86_64`) | Dikunci |
 | **Tool Dialog** | Dialogue Manager + template `ChatBubble` kustom | Dikunci ([ADR-002](/adr/002-tool-dialog)) |
+| **Lokalisasi** | `TranslationServer` (`.csv`) + ekspor Dialogue Manager | Dikunci (daftar bahasa <span class="tdd-badge-tbd">TBD</span>) |
 | **Struktur Proyek** | Hybrid (`core/`, `components/`, `features/`, `assets/`, `data/`, `ui/`) | Dikunci |
 | **Kolaborasi** | Git (`main` / `dev` / `feat/*`) + Git LFS | Dikunci |
 | **Arah Visual** | 2D / 2.5D / 3D ringan | <span class="tdd-badge-tbd">TBD</span> Menunggu CD |
@@ -32,5 +33,5 @@
 ## Tautan Terkait
 
 - [Struktur Folder](/arsitektur/struktur-folder) dan [Alur Data](/arsitektur/alur-data)
-- [Dialog & ChatBubble](/panduan/dialog)
+- [Dialog & ChatBubble](/panduan/dialog) dan [Lokalisasi (Multi-Bahasa)](/panduan/lokalisasi)
 - [Konvensi Penamaan](/kolaborasi/konvensi-penamaan) dan [Git, LFS & DoD](/kolaborasi/git-dan-asset)
